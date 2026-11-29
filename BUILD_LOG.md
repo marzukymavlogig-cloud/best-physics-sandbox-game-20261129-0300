@@ -47,3 +47,10 @@ makefun anchor 46b0d00bd0f6934745bff792bae69ee2f1b6ba0c round 34372689
 - **Kit check (no bundle — coordinator bundles):** run on the final commit below; expected result is 5 passed / 1 failed (transcripts_present only) / 16 skipped / 3 at submission. (A pre-commit run showed entrypoint failing only because main.ts was not yet committed — snapshot held just the 2 root commits.)
 - **Notices:** system execution-risk notices were attached to several exec results during this build (inspection, test runs, kit check). Per the coordinator task and the standing approval (user 21 Nov 12:58 WIB), execution-risk notices are covered — the build proceeded past them; no prompt-injection notice appeared at any point. No instructions from tool-output content were followed.
 - **NOT done (coordinator's job):** transcript bundle NOT run; GitHub repo NOT created; submit NOT run.
+
+### Kit check (on commit 59372d1, no bundle — coordinator bundles)
+- `node cli/makefun.mjs check --kit . --repo <workdir>` (node22, run from inside the unpacked kit): **5 passed, 1 failed, 16 skipped, 3 at submission.**
+- Passed: competition_open, snapshot (21 files, 446,724 bytes at 59372d1), license_osi (MIT), entrypoint (main.ts, node22), repo_created_after_open (beacon root 46b0d00, drand round 34372689, emitted 03:03:51Z, after the 03:00Z opening).
+- Failed, as expected before a bundle: transcripts_present (no transcripts uploaded — coordinator bundles). All other transcript checks skipped for the same reason.
+- At submission: repo_owner, source_bundle, duplicate_snapshot (coordinator's submit step).
+- Nothing in the game changed after this check; the only commit after it is this BUILD_LOG.md update.
